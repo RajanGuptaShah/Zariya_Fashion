@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ZARIYA</title>
+    <meta name="description" content="View detailed information about this luxury fashion jewellery piece from ZARIYA.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ZARIYA</a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div id="product-detail">
+                <!-- Product details will be loaded here by JavaScript -->
+                <div style="text-align: center; padding: 4rem 0;">
+                    <div class="loading"></div>
+                    <p style="margin-top: 1rem; color: var(--color-text-dim);">Loading product details...</p>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div style="margin-top: 4rem;">
+                <div class="section-title">
+                    <h2>You May Also Like</h2>
+                </div>
+                <div class="product-grid" id="related-products"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ZARIYA</h3>
+                    <p>Luxury-inspired fashion jewellery for the modern woman. Elevate your style with our curated collection of elegant pieces.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/zariya.luxury/" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/919508141514" target="_blank" class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="shop.html">Shop</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <p><a href="contact.html">Shipping Information</a></p>
+                    <p><a href="contact.html">Returns & Exchanges</a></p>
+                    <p><a href="contact.html">Payment Options</a></p>
+                    <p><a href="contact.html">FAQs</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> 9818761149</p>
+                    <p><i class="fab fa-whatsapp"></i> +91 9508141514</p>
+                    <p><i class="fas fa-envelope"></i> rajang1201@gmail.com</p>
+                    <p><i class="fab fa-instagram"></i> @zariya.luxury</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ZARIYA. All rights reserved. | Luxury Fashion Jewellery</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-trigger">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window">
+        <div class="chatbot-header">
+            <h3>ZARIYA Assistant</h3>
+            <span class="chatbot-close"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="chatbot-messages"></div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Load related products
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = getProductById(productId);
+
+            if (product) {
+                // Show related products from same category
+                const relatedProducts = products
+                    .filter(p => p.category === product.category && p.id !== productId)
+                    .slice(0, 4);
+                
+                if (relatedProducts.length > 0) {
+                    renderProducts(relatedProducts, 'related-products');
+                } else {
+                    // Show random products if no products from same category
+                    const randomProducts = products
+                        .filter(p => p.id !== productId)
+                        .slice(0, 4);
+                    renderProducts(randomProducts, 'related-products');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

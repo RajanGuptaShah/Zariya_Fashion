@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ZARIYA</title>
+    <meta name="description" content="Complete your order and checkout securely with ZARIYA.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ZARIYA</a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Checkout</h1>
+            <p>Complete your order</p>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="section">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-form-section">
+                    <h2>Delivery Information</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="9818761149" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Delivery Address *</label>
+                            <textarea id="address" name="address" required placeholder="House no., Street name, Area"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required placeholder="Kathmandu">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Order Notes (Optional)</label>
+                            <textarea id="notes" name="notes" placeholder="Any special instructions for delivery"></textarea>
+                        </div>
+
+                        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Payment Method</h2>
+
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div>
+                                    <strong>Cash on Delivery (COD)</strong>
+                                    <p style="font-size: 0.85rem; color: var(--color-text-dim); margin-top: 0.25rem;">
+                                        Pay with cash when you receive your order
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="esewa">
+                                <div>
+                                    <strong>eSewa</strong>
+                                    <p style="font-size: 0.85rem; color: var(--color-text-dim); margin-top: 0.25rem;">
+                                        Digital payment via eSewa (Available soon)
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="khalti">
+                                <div>
+                                    <strong>Khalti</strong>
+                                    <p style="font-size: 0.85rem; color: var(--color-text-dim); margin-top: 0.25rem;">
+                                        Digital payment via Khalti (Available soon)
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <p style="font-size: 0.9rem; color: var(--color-text-dim); margin-top: 1.5rem; line-height: 1.6;">
+                            <i class="fas fa-info-circle"></i> 
+                            By placing this order, you agree to our terms and conditions. 
+                            We'll contact you on WhatsApp at <strong>+91 9508141514</strong> to confirm your order.
+                        </p>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                            <i class="fas fa-check-circle"></i> Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <div class="checkout-summary-section">
+                    <div id="checkout-summary">
+                        <!-- Order summary will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ZARIYA</h3>
+                    <p>Luxury-inspired fashion jewellery for the modern woman. Elevate your style with our curated collection of elegant pieces.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/zariya.luxury/" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/919508141514" target="_blank" class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="shop.html">Shop</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <p><a href="contact.html">Shipping Information</a></p>
+                    <p><a href="contact.html">Returns & Exchanges</a></p>
+                    <p><a href="contact.html">Payment Options</a></p>
+                    <p><a href="contact.html">FAQs</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> 9818761149</p>
+                    <p><i class="fab fa-whatsapp"></i> +91 9508141514</p>
+                    <p><i class="fas fa-envelope"></i> rajang1201@gmail.com</p>
+                    <p><i class="fab fa-instagram"></i> @zariya.luxury</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ZARIYA. All rights reserved. | Luxury Fashion Jewellery</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-trigger">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window">
+        <div class="chatbot-header">
+            <h3>ZARIYA Assistant</h3>
+            <span class="chatbot-close"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="chatbot-messages"></div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Check if cart is empty
+        document.addEventListener('DOMContentLoaded', () => {
+            if (cart.items.length === 0) {
+                alert('Your cart is empty! Please add some items before checkout.');
+                window.location.href = 'shop.html';
+            }
+        });
+    </script>
+</body>
+</html>
